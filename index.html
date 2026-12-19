@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Kanban Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">T</div>
+            <div>
+                <h1>TaskFlow</h1>
+                <p>Collaborative Sprint Workspace</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <span class="status">● Workspace Active</span>
+            <div class="avatar">K</div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">MY WORKSPACE</p>
+                <h2>Manage your tasks</h2>
+                <p class="subtitle">
+                    Organize your work. Track your progress.
+                    Achieve more every day.
+                </p>
+            </div>
+            <div class="date-box">
+                <span>PROJECT</span>
+                <strong>WEEK 01</strong>
+            </div>
+        </section>
+
+        <section class="add-section">
+            <h3>＋ Create a New Task</h3>
+
+            <form class="task-form">
+                <input
+                    type="text"
+                    placeholder="Enter your task name..."
+                    aria-label="Task name"
+                >
+
+                <select aria-label="Select priority">
+                    <option>Low Priority</option>
+                    <option>Medium Priority</option>
+                    <option>High Priority</option>
+                </select>
+
+                <button type="button">+ Add Task</button>
+            </form>
+        </section>
+
+        <section class="board">
+
+            <!-- TO DO COLUMN -->
+            <div class="column todo">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot blue"></span>
+                        <h3>To Do</h3>
+                    </div>
+                    <span class="count">2</span>
+                </div>
+
+                <article class="task-card">
+                    <span class="priority priority-high">HIGH</span>
+                    <h4>Design Homepage</h4>
+                    <p>Create the initial homepage layout.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 19</span>
+                    </div>
+                </article>
+
+                <article class="task-card">
+                    <span class="priority priority-low">LOW</span>
+                    <h4>Prepare Documentation</h4>
+                    <p>Write basic project documentation.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 21</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- IN PROGRESS COLUMN -->
+            <div class="column progress">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot orange"></span>
+                        <h3>In Progress</h3>
+                    </div>
+                    <span class="count">2</span>
+                </div>
+
+                <article class="task-card">
+                    <span class="priority priority-medium">MEDIUM</span>
+                    <h4>Build Navigation Bar</h4>
+                    <p>Develop a clean navigation section.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 20</span>
+                    </div>
+                </article>
+
+                <article class="task-card">
+                    <span class="priority priority-high">HIGH</span>
+                    <h4>Style Task Cards</h4>
+                    <p>Improve card design using CSS.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 22</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- DONE COLUMN -->
+            <div class="column done">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span class="dot green"></span>
+                        <h3>Done</h3>
+                    </div>
+                    <span class="count">2</span>
+                </div>
+
+                <article class="task-card">
+                    <span class="priority priority-low">LOW</span>
+                    <h4>Project Planning</h4>
+                    <p>Finalize the project requirements.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 17</span>
+                    </div>
+                </article>
+
+                <article class="task-card">
+                    <span class="priority priority-medium">MEDIUM</span>
+                    <h4>Create Project Folder</h4>
+                    <p>Set up the project file structure.</p>
+                    <div class="task-footer">
+                        <span>👤 Kowshick</span>
+                        <span>📅 Dec 18</span>
+                    </div>
+                </article>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>TaskFlow © 2026 | Built with HTML & CSS</p>
+            <p>Plan Smart. Work Better. Finish Strong.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
