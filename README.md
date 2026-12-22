@@ -49,11 +49,7 @@ TaskFlow/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
-
-🌐 Live Demo
-
-"View TaskFlow Website" (YOUR_GITHUB_PAGES_LINK)
+└── README
 
 👨‍💻 Developed By
 
