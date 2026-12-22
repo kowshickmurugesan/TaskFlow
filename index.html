@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
     <header class="header">
@@ -38,29 +37,29 @@
                 </p>
             </div>
             <div class="date-box">
-                <span>PROJECT</span>
-                <strong>WEEK 01</strong>
             </div>
         </section>
 
         <section class="add-section">
             <h3>＋ Create a New Task</h3>
 
-            <form class="task-form">
-                <input
-                    type="text"
-                    placeholder="Enter your task name..."
-                    aria-label="Task name"
-                >
+            <form class="task-form" id="task-form">
+    <input
+        type="text"
+        id="task-title"
+        placeholder="Enter your task name..."
+        aria-label="Task name"
+        required
+    >
 
-                <select aria-label="Select priority">
-                    <option>Low Priority</option>
-                    <option>Medium Priority</option>
-                    <option>High Priority</option>
-                </select>
+    <select id="task-priority" aria-label="Select priority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="High">High Priority</option>
+    </select>
 
-                <button type="button">+ Add Task</button>
-            </form>
+    <button type="submit">+ Add Task</button>
+</form>
         </section>
 
         <section class="board">

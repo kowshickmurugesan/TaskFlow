@@ -361,3 +361,32 @@ body {
         min-height: 200px;
     }
 }
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.task-actions button {
+    padding: 6px 9px;
+    border: none;
+    border-radius: 5px;
+    background: #eceaff;
+    color: #635bdb;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.task-actions button:hover:not(:disabled) {
+    opacity: 0.75;
+}
+
+.task-actions button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.task-actions button:last-child {
+    background: #ffe5e5;
+    color: #d94343;
+}
