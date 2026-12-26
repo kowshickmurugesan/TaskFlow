@@ -1,62 +1,78 @@
-🚀 TaskFlow – Collaborative Sprint & Kanban Workspace
+TaskFlow – Collaborative Sprint & Kanban Workspace
 
-TaskFlow is a simple and interactive Kanban task management web application developed as part of my remote Web Development Internship at SkillMe.
+Week 3 – SkillMe Web Development Internship
 
-📌 Project Overview
+TaskFlow is a simple and interactive Kanban task management application built using HTML, CSS, and JavaScript. It helps users organize, manage, and track tasks efficiently.
 
-TaskFlow helps users organize and manage their daily tasks using three columns:
+✨ Week 3 – New Features
 
-- To Do
-- In Progress
-- Done
-
-✨ Features
-
-- Clean and user-friendly interface.
-- Add new tasks.
-- Move tasks between columns.
-- Delete tasks with confirmation.
-- Automatic task count updates.
-- Responsive layout.
+- 💾 Local Storage: Automatically saves tasks in the browser.
+- 🔄 Data Persistence: Tasks remain available after refreshing the page.
+- 📥 Import Sample Tasks: Fetches 5 sample tasks from a public API.
+- 🔍 Live Search: Search tasks by title instantly.
+- ⏳ Loading State: Displays an importing message while fetching data.
+- ⚠️ Error Handling: Shows a friendly error message if the API request fails.
+- ✅ Task Management: Add, move, and delete tasks.
 
 🛠️ Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
+- DOM Manipulation
+- Local Storage API
+- Fetch API
+- Async / Await
+- JSONPlaceholder API
 
-📅 Weekly Progress
+🌐 API Integration
 
-Week 1 – HTML & CSS
+Used JSONPlaceholder API to fetch sample tasks.
 
-- Created the Kanban board structure.
-- Designed three task columns.
-- Styled task cards and priority labels.
-- Built the initial static interface.
+API Endpoint:
 
-Week 2 – JavaScript
+https://jsonplaceholder.typicode.com/todos?_limit=5
 
-- Added interactive task creation.
-- Implemented task movement between columns.
-- Added task deletion with confirmation.
-- Used an array of objects to manage tasks.
-- Implemented dynamic rendering and automatic column counts.
-- Used event delegation to handle task button clicks.
+📚 Concepts Learned
+
+1. Saving data using "localStorage".
+2. Using "JSON.stringify()" and "JSON.parse()".
+3. Fetching API data using "fetch()".
+4. Understanding "async" and "await".
+5. Handling errors using "try" and "catch".
+6. Implementing live search functionality.
+7. Maintaining data after page refresh.
 
 📂 Project Structure
 
 TaskFlow/
+│
 ├── index.html
 ├── style.css
 ├── script.js
-└── README
+└── README.md
+
+▶️ How to Run
+
+1. Clone or download this repository.
+2. Open the project in VS Code.
+3. Open "index.html" in your browser.
+4. Add, move, and delete tasks.
+5. Refresh the page to check data persistence.
+6. Click the Import Sample Tasks button.
+7. Use the search bar to find tasks.
+
+🎯 Learning Outcomes
+
+During Week 3, I learned how to work with browser storage, integrate public APIs, handle asynchronous operations, manage errors, and implement live search using JavaScript.
 
 👨‍💻 Developed By
 
 Kowshick M
 
-Remote Web Development Internship – SkillMe
+Web Development Intern – SkillMe
+Project: TaskFlow – Collaborative Sprint & Kanban Workspace
 
 ---
 
-⭐ Thank you for visiting my project!
+⭐ Developed as part of my SkillMe Web Development Internship.
