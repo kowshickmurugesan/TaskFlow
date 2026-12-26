@@ -390,3 +390,32 @@ body {
     background: #ffe5e5;
     color: #d94343;
 }
+
+.task-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.task-tools input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.task-tools button {
+    padding: 12px 18px;
+    background: #6c63ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.task-tools button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

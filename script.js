@@ -241,3 +241,85 @@ document.querySelector(".board").addEventListener("click", function(event) {
 renderTasks();
 
 console.log("TaskFlow Week 2 is running successfully!");
+function saveTasks() {
+    localStorage.setItem(
+        "tasks",
+        JSON.stringify(tasks)
+    );
+}
+function loadTasks() {
+    try {
+        const savedTasks = localStorage.getItem("tasks");
+
+        tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+        if (!Array.isArray(tasks)) {
+            tasks = [];
+        }
+    } catch (error) {
+        console.error("Error loading tasks:", error);
+        tasks = [];
+    }
+
+    renderTasks();
+}
+document.addEventListener("DOMContentLoaded", loadTasks);
+
+const importBtn = document.getElementById("importBtn");
+const importMessage = document.getElementById("importMessage");
+
+importBtn.addEventListener("click", async function () {
+
+    importBtn.disabled = true;
+    importMessage.textContent = "Importing...";
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+
+        const data = await response.json();
+
+        const importedTasks = data.map(item => ({
+            id: Date.now() + Math.random(),
+            title: item.title,
+            status: item.completed ? "done" : "todo"
+        }));
+
+        tasks.push(...importedTasks);
+
+        saveTasks();
+        renderTasks();
+
+        importMessage.textContent =
+            "Successfully imported 5 tasks!";
+
+    } catch (error) {
+
+        importMessage.textContent =
+            "Unable to import tasks. Please try again.";
+
+    } finally {
+        importBtn.disabled = false;
+    }
+
+});
+
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function () {
+
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredTasks = tasks.filter(task =>
+        task.title.toLowerCase().includes(searchText)
+    );
+
+    renderTasks(filteredTasks);
+
+});
