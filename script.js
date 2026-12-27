@@ -1,325 +1,334 @@
 
-let tasks = [
-    {
-        id: 1,
-        title: "Design Homepage",
-        description: "Create the initial homepage layout.",
-        priority: "High",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Prepare Documentation",
-        description: "Write basic project documentation.",
-        priority: "Low",
-        status: "todo"
-    },
-    {
-        id: 3,
-        title: "Build Navigation Bar",
-        description: "Develop a clean navigation section.",
-        priority: "Medium",
-        status: "progress"
-    },
-    {
-        id: 4,
-        title: "Style Task Cards",
-        description: "Improve card design using CSS.",
-        priority: "High",
-        status: "progress"
-    },
-    {
-        id: 5,
-        title: "Project Planning",
-        description: "Finalize project requirements.",
-        priority: "Low",
-        status: "done"
-    },
-    {
-        id: 6,
-        title: "Create Project Folder",
-        description: "Set up project file structure.",
-        priority: "Medium",
-        status: "done"
-    }
-];
+"use strict";
 
-
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 const statuses = ["todo", "progress", "done"];
 
+let draggedTaskId = null;
+
+// Save tasks
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// Render tasks
 function renderTasks() {
 
-
-    document.querySelectorAll(".column").forEach(column => {
-
-        column.querySelectorAll(".task-card").forEach(card => {
-            card.remove();
-        });
-
+    statuses.forEach(status => {
+        document.getElementById(status + "List").innerHTML = "";
     });
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
 
     tasks.forEach(task => {
 
-        const card = document.createElement("article");
-
-        card.className = "task-card";
-
-        card.innerHTML = `
-            <span class="priority priority-${task.priority.toLowerCase()}">
-                ${task.priority.toUpperCase()}
-            </span>
-
-            <h4>${task.title}</h4>
-
-            <p>${task.description}</p>
-
-            <div class="task-footer">
-
-                <span>👤 Kowshick</span>
-
-                <div class="task-actions">
-
-                    <button
-                        type="button"
-                        data-action="left"
-                        data-id="${task.id}"
-                        ${task.status === "todo" ? "disabled" : ""}
-                    >←</button>
-
-                    <button
-                        type="button"
-                        data-action="right"
-                        data-id="${task.id}"
-                        ${task.status === "done" ? "disabled" : ""}
-                    >→</button>
-
-                    <button
-                        type="button"
-                        data-action="delete"
-                        data-id="${task.id}"
-                    >Delete</button>
-
-                </div>
-
-            </div>
-        `;
-
-        const column = document.querySelector(
-            ".column." + task.status
-        );
-
-        if (column) {
-            column.appendChild(card);
-        }
-
-    });
-
-    statuses.forEach(status => {
-
-        const count = tasks.filter(task => {
-            return task.status === status;
-        }).length;
-
-        const column = document.querySelector(
-            ".column." + status
-        );
-
-        if (column) {
-            column.querySelector(".count").textContent = count;
-        }
-
-    });
-
-}
-
-const taskForm = document.querySelector("#task-form");
-
-taskForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const titleInput = document.querySelector("#task-title");
-
-    const priorityInput = document.querySelector("#task-priority");
-
-    const title = titleInput.value.trim();
-
-    const priority = priorityInput.value;
-
-    if (title === "") {
-
-        alert("Please enter a task name!");
-
-        return;
-
-    }
-
-    const newTask = {
-
-        id: Date.now(),
-
-        title: title,
-
-        description: "New task added to your workspace.",
-
-        priority: priority,
-
-        status: "todo"
-
-    };
-
-    tasks.push(newTask);
-
-    taskForm.reset();
-
-    renderTasks();
-
-});
-document.querySelector(".board").addEventListener("click", function(event) {
-
-    const button = event.target.closest("button[data-action]");
-
-    if (!button) {
-        return;
-    }
-
-    const taskId = Number(button.dataset.id);
-
-    const action = button.dataset.action;
-
-    const task = tasks.find(task => task.id === taskId);
-
-    if (!task) {
-        return;
-    }
-
-    const currentIndex = statuses.indexOf(task.status);
-
-    if (action === "right") {
-
-        if (currentIndex < statuses.length - 1) {
-
-            task.status = statuses[currentIndex + 1];
-
-        }
-
-    }
-
-
-
-    else if (action === "left") {
-
-        if (currentIndex > 0) {
-
-            task.status = statuses[currentIndex - 1];
-
-        }
-
-    }
-
-    else if (action === "delete") {
-
-        const confirmDelete = confirm(
-            "Are you sure you want to delete this task?"
-        );
-
-        if (!confirmDelete) {
+        if (!task.title.toLowerCase().includes(search)) {
             return;
         }
 
-        tasks = tasks.filter(task => task.id !== taskId);
+        const card = document.createElement("div");
 
-    }
+        card.className = "task-card";
+        card.draggable = true;
+        card.tabIndex = 0;
+        card.dataset.id = task.id;
 
-    renderTasks();
+        const heading = document.createElement("h3");
+        heading.textContent = task.title;
 
-});
+        const priority = document.createElement("span");
+        priority.className = "priority priority-" + task.priority;
+        priority.textContent = task.priority + " Priority";
 
+        const date = document.createElement("p");
+        date.className = "due-date";
+        date.textContent = task.date
+            ? "Due: " + task.date
+            : "No due date";
 
+        if (task.date && task.status !== "done") {
+            const due = new Date(task.date + "T00:00:00");
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
 
-renderTasks();
-
-console.log("TaskFlow Week 2 is running successfully!");
-function saveTasks() {
-    localStorage.setItem(
-        "tasks",
-        JSON.stringify(tasks)
-    );
-}
-function loadTasks() {
-    try {
-        const savedTasks = localStorage.getItem("tasks");
-
-        tasks = savedTasks ? JSON.parse(savedTasks) : [];
-
-        if (!Array.isArray(tasks)) {
-            tasks = [];
-        }
-    } catch (error) {
-        console.error("Error loading tasks:", error);
-        tasks = [];
-    }
-
-    renderTasks();
-}
-document.addEventListener("DOMContentLoaded", loadTasks);
-
-const importBtn = document.getElementById("importBtn");
-const importMessage = document.getElementById("importMessage");
-
-importBtn.addEventListener("click", async function () {
-
-    importBtn.disabled = true;
-    importMessage.textContent = "Importing...";
-
-    try {
-
-        const response = await fetch(
-            "https://jsonplaceholder.typicode.com/todos?_limit=5"
-        );
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch tasks");
+            if (due < today) {
+                date.classList.add("overdue");
+                date.textContent += " ⚠️ Overdue";
+            }
         }
 
-        const data = await response.json();
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
 
-        const importedTasks = data.map(item => ({
-            id: Date.now() + Math.random(),
-            title: item.title,
-            status: item.completed ? "done" : "todo"
-        }));
+        const back = document.createElement("button");
+        back.textContent = "← Move Back";
+        back.dataset.action = "back";
+        back.disabled = task.status === "todo";
 
-        tasks.push(...importedTasks);
+        const next = document.createElement("button");
+        next.textContent = "Move Forward →";
+        next.dataset.action = "next";
+        next.disabled = task.status === "done";
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "delete-btn";
+        remove.dataset.action = "delete";
+
+        actions.append(back, next, remove);
+
+        card.append(heading, priority, date, actions);
+
+        document.getElementById(task.status + "List")
+            .appendChild(card);
+    });
+
+    updateCounts();
+}
+
+// Update counts and progress
+function updateCounts() {
+
+    document.getElementById("todoCount").textContent =
+        tasks.filter(t => t.status === "todo").length;
+
+    document.getElementById("progressCount").textContent =
+        tasks.filter(t => t.status === "progress").length;
+
+    document.getElementById("doneCount").textContent =
+        tasks.filter(t => t.status === "done").length;
+
+    const total = tasks.length;
+
+    const completed = tasks.filter(
+        t => t.status === "done"
+    ).length;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        percentage + "% Completed (" + completed +
+        " of " + total + " tasks)";
+}
+
+// Add new task
+document.getElementById("taskForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const title = document.getElementById("taskTitle")
+            .value.trim();
+
+        const priority = document.getElementById("taskPriority").value;
+
+        const date = document.getElementById("taskDate").value;
+
+        if (!title) return;
+
+        tasks.push({
+            id: Date.now().toString(),
+            title: title,
+            priority: priority,
+            date: date,
+            status: "todo"
+        });
 
         saveTasks();
         renderTasks();
 
-        importMessage.textContent =
-            "Successfully imported 5 tasks!";
+        this.reset();
+    });
 
-    } catch (error) {
+// Move and delete tasks using buttons
+document.querySelector(".board")
+    .addEventListener("click", function(event) {
 
-        importMessage.textContent =
-            "Unable to import tasks. Please try again.";
+        const button = event.target.closest("button[data-action]");
 
-    } finally {
-        importBtn.disabled = false;
-    }
+        if (!button) return;
 
-});
+        const card = button.closest(".task-card");
 
-const searchInput = document.getElementById("searchInput");
+        if (!card) return;
 
-searchInput.addEventListener("input", function () {
+        const task = tasks.find(
+            t => String(t.id) === card.dataset.id
+        );
 
-    const searchText = searchInput.value.toLowerCase();
+        if (!task) return;
 
-    const filteredTasks = tasks.filter(task =>
-        task.title.toLowerCase().includes(searchText)
-    );
+        const index = statuses.indexOf(task.status);
 
-    renderTasks(filteredTasks);
+        if (button.dataset.action === "delete") {
 
-});
+            tasks = tasks.filter(
+                t => String(t.id) !== card.dataset.id
+            );
+
+        } else if (button.dataset.action === "next") {
+
+            if (index < statuses.length - 1) {
+                task.status = statuses[index + 1];
+            }
+
+        } else if (button.dataset.action === "back") {
+
+            if (index > 0) {
+                task.status = statuses[index - 1];
+            }
+        }
+
+        saveTasks();
+        renderTasks();
+    });
+
+// Live search
+document.getElementById("searchInput")
+    .addEventListener("input", renderTasks);
+
+// Week 3: Import tasks from API
+document.getElementById("importButton")
+    .addEventListener("click", async function() {
+
+        this.disabled = true;
+        this.textContent = "Importing...";
+
+        try {
+
+            const response = await fetch(
+                "https://jsonplaceholder.typicode.com/todos?_limit=5"
+            );
+
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+
+            const data = await response.json();
+
+            const existingIds = new Set(
+                tasks.map(task => String(task.id))
+            );
+
+            data.forEach(item => {
+
+                const id = "api-" + item.id;
+
+                if (existingIds.has(id)) return;
+
+                tasks.push({
+                    id: id,
+                    title: item.title,
+                    priority: "medium",
+                    date: "",
+                    status: item.completed ? "done" : "todo"
+                });
+            });
+
+            saveTasks();
+            renderTasks();
+
+            alert("Tasks imported successfully!");
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Unable to import tasks. Check your internet.");
+
+        } finally {
+
+            this.disabled = false;
+            this.textContent = "Import Tasks";
+        }
+    });
+
+// Week 4: Drag start
+document.querySelector(".board")
+    .addEventListener("dragstart", function(event) {
+
+        const card = event.target.closest(".task-card");
+
+        if (!card) return;
+
+        draggedTaskId = card.dataset.id;
+
+        event.dataTransfer.effectAllowed = "move";
+
+        event.dataTransfer.setData(
+            "text/plain",
+            draggedTaskId
+        );
+
+        card.classList.add("dragging");
+    });
+
+// Drag end
+document.querySelector(".board")
+    .addEventListener("dragend", function(event) {
+
+        const card = event.target.closest(".task-card");
+
+        if (card) {
+            card.classList.remove("dragging");
+        }
+
+        document.querySelectorAll(".column")
+            .forEach(column => {
+                column.classList.remove("drag-over");
+            });
+
+        draggedTaskId = null;
+    });
+
+// Allow dropping on columns
+document.querySelectorAll(".column")
+    .forEach(column => {
+
+        column.addEventListener("dragover", function(event) {
+
+            event.preventDefault();
+
+            event.dataTransfer.dropEffect = "move";
+
+            this.classList.add("drag-over");
+        });
+
+        column.addEventListener("dragleave", function(event) {
+
+            if (!this.contains(event.relatedTarget)) {
+                this.classList.remove("drag-over");
+            }
+        });
+
+        // Drop task
+        column.addEventListener("drop", function(event) {
+
+            event.preventDefault();
+
+            this.classList.remove("drag-over");
+
+            const id = event.dataTransfer.getData("text/plain")
+                || draggedTaskId;
+
+            const task = tasks.find(
+                t => String(t.id) === id
+            );
+
+            if (!task) return;
+
+            task.status = this.dataset.status;
+
+            saveTasks();
+            renderTasks();
+        });
+    });
+
+// Initial display
+renderTasks();
